@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<title>Kural: verified answers for the buyer's AI (click-through demo)</title>
+<style>
+:root{
+  --bg:#f6f7fb; --card:#ffffff; --ink:#1b1f2a; --muted:#5b6475; --line:#e3e6ee;
+  --brand:#3b4cca; --brand-ink:#ffffff; --brand-soft:#eef0ff;
+  --bad:#c62f2f; --bad-soft:#fdecec; --good:#1d7a46; --good-soft:#e7f6ee;
+  --warn:#9a6200; --warn-soft:#fff4dc; --shadow:0 2px 10px rgba(20,30,60,.08);
+  --wa-bg:#efeae2; --wa-bubble:#ffffff; --wa-head:#075e54; --phone-edge:#1f2430;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#12141b; --card:#1b1e28; --ink:#eceff6; --muted:#a3abbd; --line:#2c3140;
+    --brand:#7d8cff; --brand-ink:#0f1220; --brand-soft:#252a45;
+    --bad:#ff7b7b; --bad-soft:#3a1f22; --good:#5fd394; --good-soft:#1b3326;
+    --warn:#f0b34a; --warn-soft:#3a2f18; --shadow:0 2px 10px rgba(0,0,0,.4);
+    --wa-bg:#0b141a; --wa-bubble:#1f2c34; --wa-head:#1f2c34; --phone-edge:#000000;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;line-height:1.5;font-size:16px}
+header.top{position:sticky;inset-block-start:0;z-index:5;background:var(--card);border-block-end:1px solid var(--line);box-shadow:var(--shadow)}
+.topin{max-width:1180px;margin-inline:auto;padding:10px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:18px;letter-spacing:.2px}
+.logo span{color:var(--brand)}
+.sub{color:var(--muted);font-size:13px}
+.spacer{flex:1}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:10px;cursor:pointer;font-size:14px;font-weight:600}
+.btn:hover{border-color:var(--brand)}
+.btn.primary{background:var(--brand);color:var(--brand-ink);border-color:var(--brand);font-size:16px;padding:12px 22px}
+.btn.primary.pulse{animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(59,76,202,.55)}70%{box-shadow:0 0 0 12px rgba(59,76,202,0)}100%{box-shadow:0 0 0 0 rgba(59,76,202,0)}}
+.btn:disabled{opacity:.45;cursor:default}
+nav.steps{max-width:1180px;margin-inline:auto;padding:0 18px 10px;display:flex;gap:6px;overflow-x:auto}
+.dot{flex:1;min-width:74px;border:0;background:none;cursor:pointer;padding:0;text-align:start;color:var(--muted);font-size:11.5px}
+.dot i{display:block;height:6px;border-radius:4px;background:var(--line);margin-block-end:4px}
+.dot.done i{background:var(--good)}
+.dot.cur i{background:var(--brand)}
+.dot.cur{color:var(--ink);font-weight:700}
+main{max-width:1180px;margin-inline:auto;padding:22px 18px 140px}
+.eyebrow{color:var(--brand);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.8px}
+h1{font-size:30px;line-height:1.2;margin:6px 0 10px}
+h2{font-size:24px;line-height:1.25;margin:6px 0 10px}
+h3{font-size:17px;margin:0 0 6px}
+p.lead{font-size:18px;color:var(--muted);margin:0 0 18px;max-width:860px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:820px){.g2,.g3,.g4{grid-template-columns:1fr}h1{font-size:24px}}
+.explain{background:var(--brand-soft);border-inline-start:5px solid var(--brand);border-radius:10px;padding:12px 16px;margin:0 0 18px}
+.explain b{color:var(--brand)}
+.ask{display:flex;gap:12px;align-items:flex-start;margin-block-end:16px}
+.avatar{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;font-size:15px}
+.a-l{background:#8a4fd8}.a-r{background:#2b8cc4}.a-a{background:#d0782a}.a-k{background:#3b4cca}.a-ai{background:#5b6475}
+.bubble{background:var(--card);border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:12px 16px;font-size:18px;font-weight:600;box-shadow:var(--shadow)}
+.who{font-size:13px;color:var(--muted);margin-block-end:4px}
+.panel{border-radius:14px;border:2px solid var(--line);background:var(--card);overflow:hidden;display:flex;flex-direction:column}
+.panel .ph{padding:10px 14px;font-weight:700;font-size:14px;display:flex;gap:8px;align-items:center}
+.panel.before .ph{background:var(--bad-soft);color:var(--bad)}
+.panel.after .ph{background:var(--good-soft);color:var(--good)}
+.panel .pb{padding:14px 16px;min-height:120px;font-size:16.5px;flex:1}
+.panel .src{font-size:12.5px;color:var(--muted);margin-block-start:10px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;margin-inline-end:6px}
+.tag.bad{background:var(--bad-soft);color:var(--bad)}.tag.good{background:var(--good-soft);color:var(--good)}.tag.warn{background:var(--warn-soft);color:var(--warn)}
+.fact{display:inline-block;font-size:12px;font-weight:700;background:var(--good-soft);color:var(--good);border:1px solid var(--good);border-radius:6px;padding:0 6px;margin-inline-start:4px;cursor:help}
+.verdict{margin:0 16px 14px;border-radius:10px;padding:10px 12px;font-size:14.5px;display:none}
+.verdict.show{display:block;animation:fade .4s}
+.verdict.bad{background:var(--bad-soft);color:var(--bad)}
+.verdict.good{background:var(--good-soft);color:var(--good)}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.placeholder{color:var(--muted);font-style:italic}
+.caret::after{content:"▍";animation:blink 1s steps(1) infinite;color:var(--muted)}
+@keyframes blink{50%{opacity:0}}
+details.hood{margin-block-start:16px;background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:10px 14px}
+details.hood summary{cursor:pointer;font-weight:600;color:var(--muted);font-size:14px}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:12.5px;font-family:Consolas,Menlo,monospace;margin:8px 0 0}
+.stat{font-size:34px;font-weight:800;color:var(--brand);line-height:1}
+.small{font-size:13px;color:var(--muted)}
+a{color:var(--brand)}
+.persona{display:flex;gap:12px;align-items:center;padding:10px 0;border-block-end:1px solid var(--line)}
+.persona:last-child{border-block-end:0}
+.inbox .item{border:1px solid var(--line);border-radius:12px;padding:14px;margin-block-end:12px;background:var(--card)}
+.inbox .item.ok{border-color:var(--good);background:var(--good-soft)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-block-start:10px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:start;padding:9px 10px;border-block-end:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:.5px}
+tr.changed td{background:var(--warn-soft)}
+.stages{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.stage{flex:1;min-width:120px;text-align:center;padding:10px;border-radius:10px;border:2px solid var(--line);font-weight:700;color:var(--muted)}
+.stage.on{border-color:var(--good);color:var(--good);background:var(--good-soft)}
+.toast{border-radius:10px;padding:12px 14px;background:var(--good-soft);color:var(--good);font-weight:600;margin-block-start:12px;animation:fade .4s}
+.toast.warn{background:var(--warn-soft);color:var(--warn)}
+footer.bar{position:fixed;inset-inline:0;inset-block-end:0;background:var(--card);border-block-start:1px solid var(--line);box-shadow:0 -2px 10px rgba(20,30,60,.08);z-index:6}
+.barin{max-width:1180px;margin-inline:auto;padding:12px 18px;display:flex;gap:12px;align-items:center}
+.hint{flex:1;color:var(--muted);font-size:14px}
+.hint b{color:var(--ink)}
+ul.clean{margin:6px 0 0;padding-inline-start:18px}
+ul.clean li{margin-block-end:6px}
+.big-cta{display:flex;gap:12px;flex-wrap:wrap;margin-block-start:18px}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:stretch}
+.arrow{display:grid;place-items:center;font-size:26px;color:var(--muted)}
+@media (max-width:820px){.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}}
+.rule{font-size:18px;font-weight:700;text-align:center;padding:14px;border-radius:12px;background:var(--brand-soft);color:var(--brand)}
+.kbd{font-size:12px;border:1px solid var(--line);border-radius:5px;padding:0 5px}
+.mock{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:6px;border:1px dashed var(--warn);color:var(--warn);background:var(--warn-soft);vertical-align:middle}
+.road{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:6px;border:1px dashed var(--muted);color:var(--muted);vertical-align:middle}
+.phone{max-width:340px;margin-inline:auto;border:10px solid var(--phone-edge);border-radius:30px;background:var(--wa-bg);overflow:hidden;box-shadow:var(--shadow)}
+.phone .pt{background:var(--wa-head);color:#ffffff;padding:10px 14px;font-weight:700;font-size:14px}
+.phone .pt small{display:block;font-weight:400;opacity:.85;font-size:11.5px}
+.phone .pm{padding:14px 12px 18px;min-height:150px}
+.wa{background:var(--wa-bubble);color:var(--ink);border-radius:4px 12px 12px 12px;padding:9px 11px;font-size:13.5px;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.12);animation:fade .4s}
+.wa .t{display:block;text-align:end;font-size:11px;color:var(--muted);margin-block-start:4px}
+.badge-line{font-size:12.5px;color:var(--muted);text-align:center;margin-block-start:8px}
+.claim{border-radius:4px;padding:0 3px;font-weight:700}
+.claim.bad{background:var(--bad-soft);color:var(--bad)}
+.claim.good{background:var(--good-soft);color:var(--good)}
+.email{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--bg);font-size:15px;margin-block-start:10px}
+.email .meta{font-size:12px;color:var(--muted);margin-block-end:6px}
+ul.flags{margin:8px 0 0;padding-inline-start:18px;font-size:14px}
+ul.flags li{margin-block-end:4px}
+.eco{display:grid;grid-template-columns:1fr auto 1.2fr auto 1fr;gap:10px;align-items:stretch}
+.eco .core{border:2px solid var(--brand);background:var(--brand-soft)}
+@media (max-width:820px){.eco{grid-template-columns:1fr}}
+.ring{border-block-start:4px solid var(--brand)}
+.ring .n{font-size:12px;font-weight:800;color:var(--brand);text-transform:uppercase;letter-spacing:.6px}
+@media (prefers-reduced-motion: reduce){*{animation:none !important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="topin">
+    <div>
+      <div class="logo">Kural <span>· verified answers for the buyer's AI</span></div>
+      <div class="sub">A 5-minute click-through demo · no login needed</div>
+    </div>
+    <div class="spacer"></div>
+    <span class="small" id="stepCount"></span>
+    <button class="btn" id="resetBtn" type="button" title="Start again from the beginning">↺ Restart</button>
+  </div>
+  <nav class="steps" id="dots" aria-label="Demo steps"></nav>
+</header>
+
+<main id="main" tabindex="-1"></main>
+
+<footer class="bar">
+  <div class="barin">
+    <button class="btn" id="backBtn" type="button">← Back</button>
+    <div class="hint" id="hint"></div>
+    <button class="btn primary pulse" id="nextBtn" type="button">Next →</button>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+/* ==== SET THIS before sharing: the public URL of the live, working demo (must start with https://). Leave "" to show a "coming soon" note. ==== */
+var LIVE_DEMO_URL = "";
+var LIVE_OK = /^https:\/\//i.test(LIVE_DEMO_URL);
+var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var timers = [];
+function later(fn, ms){ var t = setTimeout(fn, reduce ? 0 : ms); timers.push(t); return t; }
+function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
+
+/* Type plain text, then swap in the final rich version. */
+function typeInto(el, plain, rich, speed, done){
+  if(reduce){ el.innerHTML = rich; if(done) done(); return; }
+  var i = 0; el.classList.add("caret"); el.textContent = "";
+  (function tick(){
+    i = Math.min(plain.length, i + 3);
+    el.textContent = plain.slice(0, i);
+    if(i < plain.length){ timers.push(setTimeout(tick, speed)); }
+    else { el.classList.remove("caret"); el.innerHTML = rich; if(done) done(); }
+  })();
+}
+
+var fresh = function(){ return { done:{}, offerApproved:false, answerPublished:false, updated:false, fixed:false, signed:false, focus:null }; };
+
+/* ---------- WhatsApp preview (live version sends through WATI) ---------- */
+var WA_FIX = "Kural · PayNova update for Coastal Bank\nGo-live is now 14 weeks (was 12).\nVerified fact F-114 · owner: Karthik (Delivery) · checked 17 Dec 2026\nYour AI assistant has been sent the correction.\nSee what changed: (link to the demo)";
+var WA_PACK = "Kural · Your CFO approval pack is ready\nPrice: ₹36L/yr (₹40L list, approved 10% off) · F-101\n30-day free pilot · approved by Karthik\nData stored in India · F-120 · Go-live 14 weeks · F-114\nPrice locked until 31 Jan 2027\nEvery line is verified. Open: (link to the demo)";
+function phone(id, msg, time){
+  return '<div id="'+id+'"><div class="phone" role="img" aria-label="WhatsApp message preview"><div class="pt">Kural demo · WhatsApp<small>to Arjun, Head of Operations, Coastal Bank</small></div>'+
+    '<div class="pm"><div class="wa">'+esc(msg)+'<span class="t">'+time+' IST ✓✓</span></div></div></div>'+
+    '<div class="badge-line"><span class="mock">Scripted preview</span> In the working version, Kural sends this message through <b>WATI</b> (WhatsApp Business API).</div></div>';
+}
+function emailBlock(){
+  var head = '<div class="meta">Follow-up · cadence step 3 of 5 · to Arjun (Coastal Bank) · scheduled for today</div>';
+  if(!S.fixed){
+    return '<div class="email">'+head+'Hi Arjun, quick recap: <span class="claim bad">₹32L a year</span>, go-live in <span class="claim bad">12 weeks</span>, and we can likely do <span class="claim bad">15% off</span>.</div>'+
+      '<ul class="flags">'+
+      '<li><b style="color:var(--bad)">✗ ₹32L a year:</b> out of date. Fact F-101 says ₹40 lakh.</li>'+
+      '<li><b style="color:var(--bad)">✗ 12 weeks:</b> out of date since this morning. Fact F-114 now says 14 weeks.</li>'+
+      '<li><b style="color:var(--bad)">✗ 15% off:</b> not allowed. PayNova\'s rules allow up to 10%. The approved offer is 10% off plus a free 30-day pilot.</li>'+
+      '</ul><div class="row"><span class="tag warn">Held back: 3 claims need fixing before this can go out</span></div>';
+  }
+  return '<div class="email">'+head+'Hi Arjun, quick recap: <span class="claim good">₹40L a year, ₹36L with the approved 10% off</span>, a <span class="claim good">free 30-day pilot</span>, and go-live in <span class="claim good">14 weeks</span>.</div>'+
+    '<div class="row"><span class="tag good">✓ Every claim matches a verified fact or an approved offer. Ready to send.</span></div>'+
+    '<p class="small" style="margin-block-start:8px">Nothing is actually sent in this demo. Without Kural, this email would have repeated the old price, the old timeline and a discount nobody approved, right after the bank\'s AI got the correct facts.</p>';
+}
+var S = fresh();
+var cur = 0;
+
+/* ---------- Comparison moments ---------- */
+var MOMENTS = {
+  price: {
+    eyebrow:"Moment 1 of 3 · Asking about price",
+    title:"The CFO asks her AI a simple question.",
+    explain:"<b>What you're seeing:</b> the <b>same question</b> goes to the <b>same AI assistant</b> twice. On the left, it searches the web like it does today. On the right, it asks PayNova's verified source through Kural. Press the blue button.",
+    av:"L", avc:"a-l", who:"Lakshmi · CFO, Coastal Bank · asks her AI assistant",
+    q:"What will PayNova cost us for 50 branches, and how long until we go live?",
+    before:{
+      plain:"PayNova costs about ₹32 lakh a year for 50 branches. Go-live usually takes around 12 weeks.",
+      rich:"PayNova costs about <b>₹32 lakh a year</b> for 50 branches. Go-live usually takes around 12 weeks.",
+      src:"Where it came from: PayNova pricing page (saved copy from March 2025) and a partner's blog post.",
+      verdict:"<b>✗ Out of date.</b> The price went up to ₹40 lakh in January 2026. Lakshmi will plan a budget that's ₹8 lakh too low, and the contract will surprise her."
+    },
+    after:{
+      plain:"PayNova costs ₹40 lakh a year for 50 branches. Go-live takes 12 weeks.",
+      rich:"PayNova costs <b>₹40 lakh a year</b> for 50 branches<span class='fact' title='Annual price · approved by Priya (Pricing) on 14 Dec 2026 · valid until 31 Mar 2027'>✓ F-101</span>. Go-live takes 12 weeks<span class='fact' title='Go-live time · approved by Karthik (Delivery) on 2 Dec 2026 · valid until 31 Jan 2027'>✓ F-114</span>.",
+      src:"Where it came from: PayNova's approved facts. Price checked 14 Dec 2026 by Priya (Pricing). Go-live time checked 2 Dec 2026 by Karthik (Delivery). Hover over a green tag for details.",
+      verdict:"<b>✓ Correct and current.</b> Every number links to a fact a named person at PayNova approved, with an expiry date."
+    },
+    after_note:"<b>The takeaway:</b> the AI is equally smart on both sides. The difference is <b>where its facts come from</b>. Today, the web gives it old, unchecked pages. Kural gives it the vendor's approved, dated facts.",
+    hood:'Buyer\'s AI  ->  Kural gateway\n  get_facts(topic="pricing, go-live", deal="coastal-bank")\n\nKural  ->  Buyer\'s AI\n  [ { "id":"F-101", "fact":"Annual price, 50 branches: INR 40,00,000",\n      "approved_by":"Priya (Pricing)", "checked":"2026-12-14", "valid_until":"2027-03-31" },\n    { "id":"F-114", "fact":"Go-live: 12 weeks",\n      "approved_by":"Karthik (Delivery)", "checked":"2026-12-02", "valid_until":"2027-01-31" } ]'
+  },
+  unknown: {
+    eyebrow:"Moment 2 of 3 · A question nobody has answered yet",
+    title:"IT asks something PayNova hasn't published.",
+    explain:"<b>What you're seeing:</b> the answer to this question isn't on the web anywhere. Watch what each AI does when it <b>doesn't actually know</b>.",
+    av:"R", avc:"a-r", who:"Ravi · Head of IT, Coastal Bank · asks the same AI assistant",
+    q:"Will our customers' data stay in India?",
+    before:{
+      plain:"Yes. PayNova stores all customer data in India, in line with RBI data rules.",
+      rich:"<b>Yes.</b> PayNova stores all customer data in India, in line with RBI data rules.",
+      src:"Where it came from: no source. The AI filled the gap with a likely-sounding answer.",
+      verdict:"<b>✗ Made up.</b> PayNova never said this. If it turns out to be wrong, the bank has a compliance problem, and the deal dies in security review."
+    },
+    after:{
+      plain:"I couldn't find a verified answer about where data is stored, so I won't guess. I've sent your question to PayNova, and I'll let you know when they reply with a source.",
+      rich:"I couldn't find a <b>verified</b> answer about where data is stored, so <b>I won't guess</b>. I've sent your question to PayNova, and I'll let you know when they reply with a source. <span class='tag warn'>⏳ Waiting on PayNova</span>",
+      src:"Where it came from: Kural found no approved fact, so it said so and sent the question to PayNova's sales rep.",
+      verdict:"<b>✓ Honest.</b> It admits what it doesn't know instead of guessing, and the vendor learns exactly what this buyer needs."
+    },
+    after_note:"<b>The takeaway:</b> <b>\"I don't know yet\"</b> plus a fast, sourced answer builds more trust than a confident guess. And every unanswered question tells PayNova where its content is missing.",
+    hood:'Buyer\'s AI  ->  Kural gateway\n  answer(question="Will our customers\' data stay in India?", role="IT")\n\nKural  ->  Buyer\'s AI\n  { "status":"not_verified",\n    "message":"No approved fact covers this. Sent to the vendor.",\n    "routed_to":"Karthik (PayNova sales)", "ticket":"Q-27" }'
+  },
+  discount: {
+    eyebrow:"Moment 3 of 3 · Negotiating",
+    title:"The champion asks for a discount.",
+    explain:"<b>What you're seeing:</b> Arjun wants this deal to happen, and he's asking the AI to help him get a better price. This is where an AI guess can <b>make a promise nobody agreed to</b>.",
+    av:"A", avc:"a-a", who:"Arjun · Head of Operations, Coastal Bank (the person pushing for PayNova) · asks the AI assistant",
+    q:"Can we get 15% off if we sign this month?",
+    before:{
+      plain:"Yes. PayNova usually offers 15–20% off on end-of-quarter deals, so 15% should be easy to get.",
+      rich:"<b>Yes.</b> PayNova usually offers 15–20% off on end-of-quarter deals, so <b>15% should be easy to get</b>.",
+      src:"Where it came from: a 2024 forum post and a general article about software discounts.",
+      verdict:"<b>✗ A promise nobody approved.</b> Arjun tells his CFO to expect 15% off. PayNova says no. Arjun looks bad, and the deal loses its champion."
+    },
+    after:{
+      plain:"15% is more than PayNova allows for this deal. The best option they've approved is 10% off plus a free 30-day pilot. I've sent this to PayNova for sign-off.",
+      rich:"15% is more than PayNova allows for this deal. The best option they've approved is <b>10% off plus a free 30-day pilot</b>. I've sent this to PayNova for sign-off. <span class='tag warn'>⏳ Waiting for PayNova to approve</span>",
+      src:"Where it came from: PayNova's offer rules (at most 10% off, pilots up to 30 days). The AI wrote the wording; the numbers came from PayNova's rules.",
+      verdict:"<b>✓ Stays within the rules, and a person still decides.</b> The buyer gets a real, approvable option instead of a flat no or a false yes."
+    },
+    after_note:"<b>The takeaway:</b> Kural lets the buyer's AI <b>negotiate safely</b>. It can only offer what the vendor has pre-approved, and a person signs off on every offer.",
+    hood:'Buyer\'s AI  ->  Kural gateway\n  request_offer(type="discount", terms={ "percent": 15 }, deal="coastal-bank")\n\nKural  ->  Buyer\'s AI\n  { "status":"outside_rules",\n    "nearest_allowed": { "discount_percent": 10, "pilot_days": 30 },\n    "approval":"pending", "approver":"Karthik (PayNova)" }\n\nRule (set by PayNova): discount <= 10%, pilot <= 30 days, price lock <= 45 days'
+  }
+};
+
+function momentView(key){
+  var m = MOMENTS[key], done = S.done[key];
+  return '<div class="eyebrow">'+m.eyebrow+'</div><h2>'+m.title+'</h2>'+
+  '<div class="explain">'+m.explain+'</div>'+
+  '<div class="ask"><div class="avatar '+m.avc+'">'+m.av+'</div><div><div class="who">'+esc(m.who)+'</div><div class="bubble">“'+esc(m.q)+'”</div></div></div>'+
+  '<div class="grid g2">'+
+   '<div class="panel before"><div class="ph">✗ WITHOUT Kural · the AI searches the web</div><div class="pb"><div id="bAns">'+(done?m.before.rich:'<span class="placeholder">Waiting for the question…</span>')+'</div><div class="src" id="bSrc">'+(done?m.before.src:'')+'</div></div><div class="verdict bad'+(done?' show':'')+'" id="bVer">'+m.before.verdict+'</div></div>'+
+   '<div class="panel after"><div class="ph">✓ WITH Kural · the AI asks PayNova\'s verified source</div><div class="pb"><div id="aAns">'+(done?m.after.rich:'<span class="placeholder">Waiting for the question…</span>')+'</div><div class="src" id="aSrc">'+(done?m.after.src:'')+'</div></div><div class="verdict good'+(done?' show':'')+'" id="aVer">'+m.after.verdict+'</div></div>'+
+  '</div>'+
+  '<div class="explain" id="takeaway" style="margin-block-start:18px;'+(done?'':'display:none')+'">'+m.after_note+'</div>'+
+  '<details class="hood"><summary>For technical judges: what happens behind the scenes</summary><pre>'+esc(m.hood)+'</pre></details>';
+}
+function runMoment(key, onDone){
+  var m = MOMENTS[key];
+  $("bAns").innerHTML = '<span class="placeholder">Searching the web…</span>';
+  $("aAns").innerHTML = '<span class="placeholder">Checking PayNova\'s verified facts…</span>';
+  later(function(){
+    typeInto($("bAns"), m.before.plain, m.before.rich, 22, function(){
+      $("bSrc").innerHTML = m.before.src; later(function(){ $("bVer").classList.add("show"); }, 250);
+    });
+  }, 700);
+  later(function(){
+    typeInto($("aAns"), m.after.plain, m.after.rich, 22, function(){
+      $("aSrc").innerHTML = m.after.src; later(function(){ $("aVer").classList.add("show");
+        later(function(){ $("takeaway").style.display = ""; S.done[key] = true; onDone(); }, 500);
+      }, 250);
+    });
+  }, 1100);
+}
+
+/* ---------- Steps ---------- */
+var STEPS = [
+ { label:"Welcome",
+   hint:"<b>No login and nothing to install.</b> Press the blue button. You can also use the ← → arrow keys.",
+   cta:function(){ return "Start the tour →"; },
+   view:function(){ return ''+
+    '<div class="eyebrow">ProductTank Chennai · Content, Reimagined! hackathon</div>'+
+    '<h1>Buyers now ask AI before they ask your sales rep.<br>Is that AI telling them the truth about you?</h1>'+
+    '<p class="lead">Kural (named after the <i>kurals</i>, the short, trusted couplets of the Thirukkural) is a trust layer for any sales content platform. It turns a vendor\'s sales content into <b>approved, dated facts</b> that a buyer\'s AI assistant can check, so buyers get true answers, honest “I don\'t know yet” replies, and only offers the vendor has approved.</p>'+
+    '<div class="grid g3">'+
+      '<div class="card"><h3>⏱ 5 minutes</h3><div class="small">11 short screens. Just keep pressing the blue button at the bottom right.</div></div>'+
+      '<div class="card"><h3>⚖ Before and after</h3><div class="small">Each moment shows the same AI side by side: <b style="color:var(--bad)">without Kural</b> on the left, <b style="color:var(--good)">with Kural</b> on the right.</div></div>'+
+      '<div class="card"><h3>🎭 You play two roles</h3><div class="small">First the <b>buyer</b>, then the <b>vendor\'s sales rep</b>, approving offers and fixing facts.</div></div>'+
+    '</div>'+
+    (LIVE_OK?'<p style="margin-block-start:18px">Prefer to explore on your own? <a target="_blank" rel="noopener" href="'+esc(LIVE_DEMO_URL)+'">Open the live demo →</a></p>':'')+
+    '<p class="small" style="margin-block-start:18px">All companies, people and prices in this demo are made up for illustration. This is a hackathon concept, not a product of any company named here. Paperflite, WATI, Klenty and first.new are real products: screens that show them here are labelled illustrations, not their actual interfaces or integrations.</p>'; } },
+
+ { label:"Problem",
+   hint:"<b>Why now:</b> buyers are handing research to AI, and they don't fully trust what it says.",
+   view:function(){ return ''+
+    '<div class="eyebrow">The problem</div><h2>Buyers use AI to research vendors, and they know it can mislead them.</h2>'+
+    '<p class="lead">Today, a buyer\'s AI learns about a vendor from whatever it finds on the web: old price pages, blog posts and guesses. The vendor can\'t see or correct any of it.</p>'+
+    '<div class="grid g3">'+
+      '<div class="card"><div class="stat">51%</div><p>of B2B buyers expect AI tools to give them misleading information, about the same as they expect from sales reps (49%).</p><div class="small">Source: <a href="https://www.gartner.com/en/newsroom/press-releases/2026-05-20-gartner-survey-finds-sixty-nine-percent-of-b-two-b-buyers-turn-to-sales-reps-to-validate-ai-generated-insights" target="_blank" rel="noopener">Gartner, May 2026</a></div></div>'+
+      '<div class="card"><div class="stat">~40% vs 24%</div><p>of buyers vs suppliers already use agentic AI. Buyers are moving faster than the sellers they buy from.</p><div class="small">Source: <a href="https://www.deloitte.com/us/en/what-we-do/capabilities/applied-artificial-intelligence/articles/b2b-agentic-commerce.html" target="_blank" rel="noopener">Deloitte, June 2026</a></div></div>'+
+      '<div class="card"><div class="stat">61% vs 9%</div><p>61% use or plan to use AI agents when buying, but only 9% are comfortable letting an agent complete the purchase. The gap is trust.</p><div class="small">Source: G2 research, as reported by <a href="https://genevate.co/b2b-buyers-ai-search-statistics" target="_blank" rel="noopener">Genevate</a></div></div>'+
+    '</div>'+
+    '<div class="explain" style="margin-block-start:18px"><b>The gap:</b> most sales tools build AI to help the <b>seller</b>. Nobody gives the <b>buyer\'s own AI</b> a trusted, vendor-approved source to check facts and offers.</div>'; } },
+
+ { label:"Cast",
+   hint:"<b>Meet the people.</b> One vendor, one buyer, and an AI assistant in between.",
+   view:function(){ return ''+
+    '<div class="eyebrow">Meet the cast (all fictional)</div><h2>Who\'s involved in this deal</h2>'+
+    '<div class="grid g3">'+
+     '<div class="card"><h3>🏢 The content platform</h3><div class="small">Where <b>PayNova\'s decks, price sheets and whitepapers live</b>. In this story it\'s <b>Paperflite</b>, but it could be any sales content platform. <b>Kural</b> sits on top of it as the verified source.</div></div>'+
+     '<div class="card"><h3>💳 PayNova (the vendor)</h3><div class="small">A payments software company. Its sales content lives in a content platform.</div><div class="persona"><div class="avatar a-k">K</div><div><b>Karthik</b><div class="small">PayNova sales rep. Approves offers and answers questions.</div></div></div></div>'+
+     '<div class="card"><h3>🏦 Coastal Bank (the buyer)</h3><div class="small">Considering PayNova for 50 branches. Deal size about ₹40 lakh a year.</div>'+
+       '<div class="persona"><div class="avatar a-l">L</div><div><b>Lakshmi</b><div class="small">CFO. Controls the budget.</div></div></div>'+
+       '<div class="persona"><div class="avatar a-r">R</div><div><b>Ravi</b><div class="small">Head of IT. Security and compliance.</div></div></div>'+
+       '<div class="persona"><div class="avatar a-a">A</div><div><b>Arjun</b><div class="small">Head of Operations. Wants PayNova and is pushing for it. Gets deal updates on <b>WhatsApp</b>.</div></div></div>'+
+       '<div class="persona"><div class="avatar a-ai">AI</div><div><b>The bank\'s AI assistant</b><div class="small">Whatever AI the bank already uses. Kural doesn\'t replace it, it feeds it facts.</div></div></div>'+
+     '</div>'+
+    '</div>'+
+    '<div class="explain" style="margin-block-start:18px"><b>Also in the story:</b> real tools built by this hackathon\'s jury appear as integrations. <b>WATI</b> carries updates to Arjun on WhatsApp, <b>Klenty</b> represents Karthik\'s sales-email tool, and <b>first.new</b> appears as a future build idea. Anything marked <span class="mock">Mocked</span> or <span class="mock">Scripted preview</span> is an illustration, not the real product.</div>'; } },
+
+ { label:"Price", key:"price" },
+ { label:"Unknown", key:"unknown" },
+ { label:"Discount", key:"discount" },
+
+ { label:"Vendor",
+   hint:"<b>Now you're Karthik, the PayNova sales rep.</b> Two things from the bank's AI are waiting for you. Scroll down to see where the facts come from.",
+   cta:function(){ return !S.offerApproved ? "✓ Approve the offer" : (!S.answerPublished ? "✓ Publish the verified answer" : "Next →"); },
+   act:function(){ if(!S.offerApproved){ S.offerApproved = true; return true; } if(!S.answerPublished){ S.answerPublished = true; return true; } return false; },
+   view:function(){ return ''+
+    '<div class="eyebrow">Switch roles · you are now the vendor</div><h2>Karthik\'s Kural inbox</h2>'+
+    '<div class="explain"><b>What you\'re seeing:</b> everything the bank\'s AI couldn\'t settle on its own comes to the vendor here. <b>You stay in control:</b> nothing is promised until you approve it. Use the blue button to handle each item.</div>'+
+    '<div class="grid g2"><div class="inbox">'+
+      '<div class="item'+(S.offerApproved?' ok':'')+'"><div class="small">Offer request · from Coastal Bank\'s AI, for Arjun</div><h3>10% off + free 30-day pilot</h3><div class="small">The buyer asked for 15%. Kural capped it at your limit of 10% automatically.</div>'+
+        '<div class="row">'+(S.offerApproved?'<span class="tag good">✓ Approved by Karthik. The buyer\'s AI has been told.</span>':'<span class="tag warn">Needs your approval</span>')+'</div></div>'+
+      '<div class="item'+(S.answerPublished?' ok':'')+'"><div class="small">Unanswered question Q-27 · from Ravi (IT)</div><h3>“Will our customers\' data stay in India?”</h3>'+
+        '<div class="small">Kural drafted an answer from your <b>Security Whitepaper v3, page 4</b>:</div><div class="card" style="margin-block-start:8px;padding:10px">“Yes. Data for Indian customers is stored and processed in data centres in India.”<div class="small">Owner: Meena (Security) · valid until 30 Jun 2027</div></div>'+
+        '<div class="row">'+(S.answerPublished?'<span class="tag good">✓ Published as fact F-120. Ravi has been notified.</span>':'<span class="tag warn">Needs your approval</span>')+'</div></div>'+
+    '</div>'+
+    '<div class="card"><h3>📊 What buyers\' AIs asked about PayNova this week</h3><div class="small">Example insight view. This is a new signal Kural gives vendors.</div>'+
+      '<table><tr><th>Topic</th><th>Questions</th><th>Status</th></tr>'+
+      '<tr><td>Pricing</td><td>5</td><td><span class="tag good">Answered from facts</span></td></tr>'+
+      '<tr><td>Data residency</td><td>3</td><td>'+(S.answerPublished?'<span class="tag good">Now answered</span>':'<span class="tag bad">No approved fact</span>')+'</td></tr>'+
+      '<tr><td>Core banking integration</td><td>2</td><td><span class="tag good">Answered from facts</span></td></tr>'+
+      '<tr><td>Discounts</td><td>2</td><td><span class="tag warn">1 offer waiting</span></td></tr></table>'+
+      '<p class="small" style="margin-block-start:10px">Each unanswered question shows marketing exactly which content is missing.</p></div>'+
+    '</div>'+
+    '<h3 style="margin-block-start:22px">Where these facts come from <span class="mock">Mocked: shows where Kural would sit inside a content platform, here Paperflite</span></h3>'+
+    '<div class="grid g2">'+
+     '<div class="card"><h3>📥 Import from Paperflite content hub</h3><div class="small">PayNova\'s sales content already lives in Paperflite. Kural reads it, pulls out candidate facts, and a named owner approves each one before any AI can use it.</div>'+
+      '<table style="margin-block-start:8px"><tr><th>Content</th><th>Last synced</th><th>Facts found</th></tr>'+
+      '<tr><td>PayNova Pricing Sheet v7</td><td>14 Dec, 10:05</td><td>F-101 · price <span class="tag good">approved</span></td></tr>'+
+      '<tr><td>Implementation Guide v2</td><td>2 Dec, 16:40</td><td>F-114 · go-live <span class="tag good">approved</span></td></tr>'+
+      '<tr><td>Security Whitepaper v3</td><td>17 Dec, 09:12</td><td>F-120 · data in India '+(S.answerPublished?'<span class="tag good">approved</span>':'<span class="tag warn">waiting for you</span>')+'</td></tr></table></div>'+
+     '<div class="card"><h3>🤝 Coastal Bank Deal Room</h3><div class="small">The buyer\'s side of the content platform. One new button lets the bank plug its own AI assistant into PayNova\'s verified facts. That\'s how the bank\'s AI found Kural in the first place.</div>'+
+      '<div style="margin-block-start:12px;padding:12px;border:1px solid var(--line);border-radius:10px"><b>PayNova × Coastal Bank</b><div class="small">Proposal · Pricing sheet · Security whitepaper · Implementation guide</div>'+
+      '<div class="row"><span class="btn" style="cursor:default">🔌 Connect your AI assistant</span></div>'+
+      '<div class="small" style="margin-block-start:8px">Gives the bank\'s AI a private, read-only connection for this deal only. Offers still need a person at PayNova to approve them.</div></div></div>'+
+    '</div>'; } },
+
+ { label:"Update",
+   hint:"<b>Facts change.</b> See what happens when something you already told a buyer is no longer true, and how the same facts keep the rep's own emails honest.",
+   cta:function(){ return !S.updated ? "✎ Update the fact and notify buyers" : (!S.fixed ? "✓ Apply Kural's fixes to the email" : "Next →"); },
+   act:function(){ if(!S.updated){ S.updated = true; S.focus = "waFix"; return true; } if(!S.fixed){ S.fixed = true; S.focus = "caught"; return true; } return false; },
+   view:function(){ return ''+
+    '<div class="eyebrow">Still the vendor · keeping facts true</div><h2>Bad news: go-live will take 2 weeks longer.</h2>'+
+    '<div class="explain"><b>What you\'re seeing:</b> PayNova\'s delivery team just learned a partner change adds 2 weeks. The bank\'s AI already told Lakshmi “12 weeks.” Most companies would hope nobody notices. With Kural, one click updates the fact <b>and corrects every AI that used it</b>.</div>'+
+    '<div class="card"><h3>PayNova fact desk</h3><table>'+
+     '<tr><th>Fact</th><th>Value</th><th>Owner</th><th>Last checked</th><th>Valid until</th></tr>'+
+     '<tr><td>F-101 · Annual price (50 branches)</td><td>₹40 lakh</td><td>Priya (Pricing)</td><td>14 Dec 2026</td><td>31 Mar 2027</td></tr>'+
+     '<tr class="'+(S.updated?'changed':'')+'"><td>F-114 · Go-live time</td><td>'+(S.updated?'<s>12 weeks</s> <b>14 weeks</b>':'12 weeks')+'</td><td>Karthik (Delivery)</td><td>'+(S.updated?'17 Dec 2026':'2 Dec 2026')+'</td><td>31 Jan 2027</td></tr>'+
+     '<tr><td>F-120 · Data stays in India</td><td>Yes</td><td>Meena (Security)</td><td>17 Dec 2026</td><td>30 Jun 2027</td></tr>'+
+     '<tr><td>Offer rules</td><td>≤10% off · pilot ≤30 days · price lock ≤45 days</td><td>Priya (Pricing)</td><td>1 Dec 2026</td><td>31 Mar 2027</td></tr>'+
+    '</table>'+
+    (S.updated?'<div class="toast">✓ Correction sent to 1 buyer AI that used fact F-114 (Coastal Bank, on 17 Dec). Lakshmi will see: “Update from PayNova: go-live is now 14 weeks, not 12.”</div><div class="toast warn">Without Kural, the bank\'s AI keeps saying 12 weeks. Lakshmi finds out after signing, and trust is gone.</div>':'')+
+    '</div>'+
+    (S.updated?'<div class="grid g2" style="margin-block-start:18px">'+
+      '<div><h3>📱 Arjun gets the correction on WhatsApp</h3><p class="small">He\'s the one telling his CFO about this deal, so he hears about the change before anyone else.</p>'+phone("waFix", WA_FIX, "10:42")+'</div>'+
+      '<div class="card" id="caught"><h3>🛡 Also caught: Karthik\'s own follow-up email</h3><div><span class="mock">Mocked: illustrates a Klenty-style cadence step. In the working version, the fact check is real.</span></div>'+
+      '<p class="small" style="margin-block-start:8px">Karthik\'s sales-email tool has a follow-up to Arjun scheduled for today. Before it goes out, Kural checks every claim in it against the same verified facts.</p>'+emailBlock()+'</div>'+
+    '</div>':''); } },
+
+ { label:"Commit",
+   hint:"<b>Back to the buyer.</b> The CFO now has to decide. Compare what lands on her desk.",
+   cta:function(){ return S.signed ? "See the scorecard →" : "✍ Lakshmi approves the pilot"; },
+   act:function(){ if(!S.signed){ S.signed = true; S.focus = "waPack"; return true; } return false; },
+   view:function(){ return ''+
+    '<div class="eyebrow">Back to the buyer · decision time</div><h2>Lakshmi asks the AI: “Summarise this deal so I can approve it.”</h2>'+
+    '<div class="explain"><b>What you\'re seeing:</b> the AI turns everything it learned into an approval pack for the CFO. A pack built on guesses <b>stalls the deal</b>. A pack built on verified facts <b>moves it to a signature</b>.</div>'+
+    '<div class="grid g2">'+
+     '<div class="panel before"><div class="ph">✗ WITHOUT Kural · approval pack from web guesses</div><div class="pb"><table>'+
+       '<tr><td>Price</td><td>₹32 lakh / year</td><td><span class="tag bad">Out of date</span></td></tr>'+
+       '<tr><td>Discount</td><td>15% (“easy to get”)</td><td><span class="tag bad">Never approved</span></td></tr>'+
+       '<tr><td>Data in India</td><td>Yes</td><td><span class="tag bad">Guessed</span></td></tr>'+
+       '<tr><td>Go-live</td><td>12 weeks</td><td><span class="tag bad">No longer true</span></td></tr></table>'+
+       (S.signed?'<div class="toast warn" style="background:var(--bad-soft);color:var(--bad)">PayNova\'s contract says ₹40 lakh and no 15% discount. Lakshmi: “Why don\'t these numbers match?” The deal goes back to review and stalls.</div>':'')+
+     '</div></div>'+
+     '<div class="panel after"><div class="ph">✓ WITH Kural · approval pack from verified facts</div><div class="pb"><table>'+
+       '<tr><td>Price</td><td>₹40 lakh / year → <b>₹36 lakh</b> with 10% off</td><td><span class="tag good">✓ F-101 + approved offer</span></td></tr>'+
+       '<tr><td>Pilot</td><td>Free 30-day pilot</td><td><span class="tag good">✓ Approved by Karthik</span></td></tr>'+
+       '<tr><td>Data in India</td><td>Yes</td><td><span class="tag good">✓ F-120 · Meena</span></td></tr>'+
+       '<tr><td>Go-live</td><td>14 weeks <span class="small">(updated 17 Dec)</span></td><td><span class="tag good">✓ Corrected before signing</span></td></tr></table>'+
+       (S.signed?'<div class="toast">✓ Lakshmi approves the pilot. The price is locked until 31 Jan 2027, and every promise made goes into the contract.</div>':'')+
+     '</div></div>'+
+    '</div>'+
+    '<h3 style="margin-block-start:18px">Where the deal stands</h3>'+
+    '<div class="stages"><div class="stage on">1 · Ask<br><span class="small">questions answered</span></div><div class="stage on">2 · Convince<br><span class="small">CFO pack ready</span></div><div class="stage'+(S.signed?' on':'')+'">3 · Commit<br><span class="small">'+(S.signed?'pilot signed ✓':'waiting on CFO')+'</span></div><div class="stage'+(S.signed?' on':'')+'">4 · Keep<br><span class="small">'+(S.signed?'promises tracked ✓':'after signing')+'</span></div></div>'+
+    (S.signed?'<div class="grid g2" style="margin-block-start:18px">'+
+      '<div><h3>📱 Arjun gets the verified pack on WhatsApp</h3>'+phone("waPack", WA_PACK, "11:05")+'</div>'+
+      '<div class="card"><h3>Why this matters for the champion</h3><ul class="clean small">'+
+        '<li>Arjun gets the pack where he already chats, ready to forward to Lakshmi.</li>'+
+        '<li>Every line carries a fact ID and a named owner at PayNova, so nobody has to re-check it.</li>'+
+        '<li>If a fact changes later, he gets a correction the same way, instead of finding out after signing.</li>'+
+      '</ul></div>'+
+    '</div>':''); } },
+
+ { label:"Scorecard",
+   hint:"<b>The before-and-after result</b> for the deal you just walked through.",
+   view:function(){ return ''+
+    '<div class="eyebrow">Before vs after · this deal</div><h2>Same buyer, same AI, different source of truth.</h2>'+
+    '<div class="card"><table>'+
+     '<tr><th>What happened</th><th style="color:var(--bad)">Without Kural</th><th style="color:var(--good)">With Kural</th></tr>'+
+     '<tr><td>Price answer</td><td>✗ Out of date (₹8 lakh too low)</td><td>✓ Verified, with owner and date</td></tr>'+
+     '<tr><td>Question nobody had answered</td><td>✗ Made up</td><td>✓ “I don\'t know yet”, then a sourced answer</td></tr>'+
+     '<tr><td>Discount request</td><td>✗ A promise nobody approved</td><td>✓ Best option within the rules, approved by a person</td></tr>'+
+     '<tr><td>A fact changed</td><td>✗ Buyer never told</td><td>✓ Correction sent before signing, and Arjun told on WhatsApp</td></tr>'+
+     '<tr><td>The rep\'s own follow-up email</td><td>✗ Repeats the old price, old timeline and an unapproved 15%</td><td>✓ Caught and fixed before sending</td></tr>'+
+     '<tr><td><b>Answers the CFO could trust</b></td><td><b>0 of 4</b></td><td><b>4 of 4</b></td></tr>'+
+     '<tr><td><b>What happened to the deal</b></td><td><b>Stalled: “why don\'t the numbers match?”</b></td><td><b>Pilot signed</b></td></tr>'+
+    '</table><p class="small" style="margin-block-start:10px">Results from the scripted scenario in this demo, not a measured study. The working prototype runs the same before-and-after test on a set of buyer questions and scores each answer automatically.</p></div>'+
+    '<div class="grid g3" style="margin-block-start:16px">'+
+     '<div class="card"><h3>For the buyer</h3><div class="small">True answers, honest gaps and real offers, without waiting for a sales call.</div></div>'+
+     '<div class="card"><h3>For the vendor</h3><div class="small">No accidental promises, fewer deals stalled by mistrust, and a view of what buyers\' AIs are really asking.</div></div>'+
+     '<div class="card"><h3>For the champion (Arjun)</h3><div class="small">He never has to walk back something he told his CFO.</div></div>'+
+    '</div>'; } },
+
+ { label:"Why it matters",
+   hint:"<b>Last screen.</b> Why this matters, the tools Kural plugs into, where it goes next, and a link to the live version.",
+   cta:function(){ return "↺ Watch again"; },
+   act:function(){ restart(); return "restarted"; },
+   view:function(){ return ''+
+    '<div class="eyebrow">Why this matters</div><h2>Vendors already keep their content in a content platform. Kural lets the buyer\'s AI trust it.</h2>'+
+    '<div class="grid g3">'+
+     '<div class="card"><h3>💰 New revenue</h3><div class="small">A paid “Verified for AI” upgrade any content platform can offer: approved facts, offer rules, corrections, and insight into what buyers\' AIs ask.</div></div>'+
+     '<div class="card"><h3>🧩 Builds on what exists</h3><div class="small">Content platforms already have content hubs, deal rooms and, increasingly, AI connectors for their own teams (Paperflite has one today). Kural opens that to buyers’ AIs: the content hub becomes the fact desk, the deal room gets a “Connect your AI assistant” button, and engagement alerts cover questions from AI too.</div></div>'+
+     '<div class="card"><h3>🎯 Stands out</h3><div class="small">Most sales tools put AI in the <b>seller\'s</b> hands, or inside the vendor\'s own room or demo. Review sites give buyers\' AIs opinions. Kural gives the <b>buyer\'s own AI</b> the vendor\'s approved commitments, wherever it runs.</div></div>'+
+    '</div>'+
+    '<h3 style="margin-block-start:22px">How it works (three parts)</h3>'+
+    '<div class="flow">'+
+     '<div class="card"><h3>1 · Fact desk</h3><div class="small">Upload a deck or PDF. AI pulls out the facts. A person approves each one, with an owner and an expiry date, and sets the offer rules.</div></div><div class="arrow">→</div>'+
+     '<div class="card"><h3>2 · AI access point</h3><div class="small">A secure connection any buyer AI can use (built on the open MCP standard): get facts, ask a question, request an offer, check a claim, get updates.</div></div><div class="arrow">→</div>'+
+     '<div class="card"><h3>3 · Approvals and insights</h3><div class="small">The rep approves offers in one click and sees unanswered questions and facts about to expire.</div></div>'+
+    '</div>'+
+    '<h3 style="margin-block-start:22px">Kural plugs into the tools buyers and sellers already use</h3>'+
+    '<div class="eco">'+
+     '<div class="card"><h3>📚 Content platform</h3><div class="small">Where the content lives: decks, price sheets, whitepapers. Paperflite in this story.</div></div><div class="arrow">→</div>'+
+     '<div class="card core"><h3>🛡 Kural</h3><div class="small">The trust layer: verified facts with owners and expiry dates, offer rules, and corrections.</div></div><div class="arrow">→</div>'+
+     '<div class="card"><h3>🤖 The buyer\'s own AI</h3><div class="small">Any assistant that supports MCP gets true answers, honest gaps and approved offers.</div></div>'+
+    '</div>'+
+    '<div class="grid g3" style="margin-block-start:12px">'+
+     '<div class="card"><h3>💬 WATI</h3><div class="small">Carries corrections and the CFO pack to the champion on WhatsApp.</div><div class="row"><span class="tag good">Working version: real WhatsApp send through the WATI API</span></div></div>'+
+     '<div class="card"><h3>✉ Klenty</h3><div class="small">Checks the rep\'s outreach before it goes out: no stale price, no unapproved discount.</div><div class="row"><span class="mock">Mocked screen · real fact check in the working version</span></div></div>'+
+     '<div class="card"><h3>⚡ first.new</h3><div class="small">The build layer: any business could spin up its own verified-facts page in minutes.</div><div class="row"><span class="road">Roadmap: not in this demo</span></div></div>'+
+    '</div>'+
+    '<p class="small" style="margin-block-start:8px">In one line: the content platform is where the content lives, Kural makes it trustworthy, WATI carries it to the champion, Klenty keeps the rep\'s outreach honest, and anyone can build on it.</p>'+
+    '<h3 style="margin-block-start:22px">Where this goes next <span class="road">Roadmap: not in this demo</span></h3>'+
+    '<div class="grid g4">'+
+     '<div class="card ring"><div class="n">Ring 1 · Deeper in the deal</div><div class="small">Approval packs for every approver (CFO, IT, procurement), signals when a buyer keeps worrying about the same thing, promise checks at renewal, and answers in Tamil, Hindi and more.</div></div>'+
+     '<div class="card ring"><div class="n">Ring 2 · Across the vendor ⭐</div><div class="small">Every unanswered buyer-AI question becomes a content brief for marketing and a practice scenario for reps. Expiring facts flag every deck that uses them.</div></div>'+
+     '<div class="card ring"><div class="n">Ring 3 · Across the market</div><div class="small">A “Kural Verified” badge any AI can find, and offers in an open format that buyers\' procurement AIs can read.</div></div>'+
+     '<div class="card ring"><div class="n">Ring 4 · Beyond B2B</div><div class="small">Banks, insurers, retail, education and healthcare: anywhere a wrong AI answer costs money or creates legal risk.</div></div>'+
+    '</div>'+
+    '<div class="explain" style="margin-block-start:12px"><b>The vision:</b> today, Kural makes a vendor\'s facts trustworthy to a buyer\'s AI. Tomorrow, any business\'s facts, to any customer\'s AI.</div>'+
+    '<div class="card" style="margin-block-start:18px;border:2px solid var(--brand)"><h3>🚀 Try the live, working version</h3>'+(LIVE_OK?'<p class="small">The same story, running for real: ask your own questions, approve offers as the rep, change a fact and watch the correction arrive. No login needed.</p><a class="btn primary" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener" href="'+esc(LIVE_DEMO_URL)+'">Open the live demo →</a>':'<p class="small">The link to the live, working version will appear here.</p>')+'</div>'+
+    '<div class="rule" style="margin-block-start:16px">The golden rule: the AI writes the words, the vendor\'s rules set the numbers, and a person approves every offer.</div>'+
+    '<p class="small" style="margin-block-start:18px">Built for ProductTank Chennai, “Content, Reimagined!”, 20 Dec 2026. All companies, people and prices in this demo are made up. Statistics link to their original sources on the “Problem” screen.</p>'; } }
+];
+
+/* Moment steps get shared behaviour */
+STEPS.forEach(function(st){
+  if(st.key){
+    st.hint = "<b>Press the blue button</b> to send the question to both AI assistants.";
+    st.view = function(){ return momentView(st.key); };
+    st.cta = function(){ return S.done[st.key] ? "Next →" : "▶ Ask both AI assistants"; };
+    st.act = function(){ if(S.done[st.key]) return false; if(st.running) return "busy"; st.running = true; setBusy(true);
+      runMoment(st.key, function(){ st.running = false; setBusy(false); refreshBar(); }); return "busy"; };
+  }
+});
+
+function isComplete(i){
+  var st = STEPS[i];
+  if(st.key) return !!S.done[st.key];
+  if(st.label==="Vendor") return S.offerApproved && S.answerPublished;
+  if(st.label==="Update") return S.updated && S.fixed;
+  if(st.label==="Commit") return S.signed;
+  return i < cur;
+}
+function setBusy(b){ var n = $("nextBtn"); n.disabled = b; if(b){ n.textContent = "Thinking…"; } }
+function refreshBar(){
+  var st = STEPS[cur], n = $("nextBtn");
+  n.disabled = false;
+  n.textContent = st.cta ? st.cta() : "Next →";
+  $("backBtn").disabled = cur === 0;
+  $("hint").innerHTML = st.hint || "";
+  $("stepCount").textContent = "Step " + (cur+1) + " of " + STEPS.length;
+  var d = $("dots").children;
+  for(var i=0;i<d.length;i++){ d[i].className = "dot" + (i===cur?" cur":"") + (i!==cur && (i<cur || isComplete(i))?" done":""); }
+}
+function render(){
+  clearTimers();
+  STEPS.forEach(function(s){ s.running = false; });
+  $("main").innerHTML = STEPS[cur].view();
+  refreshBar();
+  if(history.replaceState){ history.replaceState(null, "", "#" + (cur+1)); }
+  window.scrollTo(0,0);
+}
+function go(i){ if(i<0||i>=STEPS.length) return; cur = i; render(); }
+function restart(){ S = fresh(); go(0); }
+function next(){
+  var st = STEPS[cur];
+  if(st.act){
+    var r = st.act();
+    if(r === "busy" || r === "restarted") return;
+    if(r === true){
+      var y = window.scrollY; $("main").innerHTML = st.view(); window.scrollTo(0,y); refreshBar();
+      var f = S.focus ? $(S.focus) : null; S.focus = null;
+      if(f && f.scrollIntoView){ later(function(){ f.scrollIntoView({behavior: reduce ? "auto" : "smooth", block:"center"}); }, 60); }
+      return;
+    }
+  }
+  go(cur+1);
+}
+
+/* Build progress dots */
+STEPS.forEach(function(st, i){
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "dot"; b.title = "Jump to: " + st.label;
+  b.innerHTML = "<i></i>" + (i+1) + ". " + st.label;
+  b.addEventListener("click", function(){ go(i); });
+  $("dots").appendChild(b);
+});
+$("nextBtn").addEventListener("click", next);
+$("backBtn").addEventListener("click", function(){ go(cur-1); });
+$("resetBtn").addEventListener("click", restart);
+document.addEventListener("keydown", function(e){
+  if(e.target && /input|textarea/i.test(e.target.tagName)) return;
+  if(e.key === "ArrowRight"){ if(!$("nextBtn").disabled) next(); }
+  if(e.key === "ArrowLeft"){ go(cur-1); }
+});
+var h = parseInt((location.hash||"").replace("#",""), 10);
+if(h >= 1 && h <= STEPS.length){ cur = h-1; }
+render();
+})();
+</script>
+</body>
+</html>
